@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 228" width="300" height="228">
+  <defs>
+    <filter id="glow-green">
+      <feGaussianBlur stdDeviation="2" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <style>
+      .cursor { animation: blink 1s step-end infinite; }
+      @keyframes blink {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0; }
+      }
+    </style>
+  </defs>
+
+  <!-- Terminal window -->
+  <rect width="300" height="228" rx="10" fill="#0d1117" stroke="#2a2a2a" stroke-width="1.5"/>
+
+  <!-- Title bar -->
+  <rect x="0" y="0" width="300" height="32" rx="10" fill="#1e1e1e"/>
+  <rect x="0" y="16" width="300" height="16" fill="#1e1e1e"/>
+  <circle cx="18" cy="16" r="5" fill="#ff5f57"/>
+  <circle cx="34" cy="16" r="5" fill="#febc2e"/>
+  <circle cx="50" cy="16" r="5" fill="#28c840"/>
+  <text x="150" y="21" font-family="monospace" font-size="10" fill="#555" text-anchor="middle">weather-app</text>
+
+  <!-- Shell prompt -->
+  <text x="16" y="54" font-family="monospace" font-size="11" fill="#555">$</text>
+  <text x="28" y="54" font-family="monospace" font-size="11" fill="#e8e8e8">claude</text>
+
+  <!-- User message -->
+  <text x="16" y="72" font-family="monospace" font-size="10" fill="#00ff88">></text>
+  <text x="28" y="72" font-family="monospace" font-size="10" fill="#ccc">build a weather CLI using the Yr API</text>
+
+  <!-- Claude actions -->
+  <text x="16" y="90" font-family="monospace" font-size="10" fill="#00ff88">✻</text>
+  <text x="28" y="90" font-family="monospace" font-size="10" fill="#666">Reading developer.yr.no docs...</text>
+
+  <text x="16" y="106" font-family="monospace" font-size="10" fill="#00ff88">✻</text>
+  <text x="28" y="106" font-family="monospace" font-size="10" fill="#666">Writing WeatherClient.kt...</text>
+
+  <!-- API call -->
+  <text x="16" y="124" font-family="monospace" font-size="9" fill="#4da6ff">GET api.met.no/weatherapi/locationforecast/2.0</text>
+
+  <!-- JSON response box -->
+  <rect x="16" y="130" width="268" height="34" rx="4" fill="#0a1520" stroke="#1d3558" stroke-width="1"/>
+  <text x="24" y="144" font-family="monospace" font-size="9" fill="#4da6ff">{ "air_temperature": 8.2, "wind_speed": 4.1,</text>
+  <text x="24" y="157" font-family="monospace" font-size="9" fill="#4da6ff">  "symbol_code": "cloudy" }</text>
+
+  <!-- Test run -->
+  <text x="16" y="178" font-family="monospace" font-size="10" fill="#00ff88">✻</text>
+  <text x="28" y="178" font-family="monospace" font-size="10" fill="#666">Running ./gradlew test...</text>
+
+  <!-- Divider -->
+  <line x1="16" y1="188" x2="284" y2="188" stroke="#1e1e1e" stroke-width="1"/>
+
+  <!-- Success -->
+  <text x="16" y="204" font-family="monospace" font-size="11" fill="#28c840" filter="url(#glow-green)">BUILD SUCCESSFUL</text>
+
+  <!-- Next prompt with blinking cursor -->
+  <text x="16" y="220" font-family="monospace" font-size="11" fill="#555">></text>
+  <rect x="28" y="210" width="7" height="12" rx="1" fill="#00ff88" class="cursor"/>
+</svg>

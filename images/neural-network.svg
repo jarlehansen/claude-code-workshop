@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" width="500" height="500">
+  <defs>
+    <radialGradient id="orb" cx="50%" cy="40%" r="55%">
+      <stop offset="0%"   stop-color="#ffffff" stop-opacity="0.9"/>
+      <stop offset="30%"  stop-color="#e89a60" stop-opacity="0.8"/>
+      <stop offset="70%"  stop-color="#cf7b3e" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#3a1a00" stop-opacity="0.0"/>
+    </radialGradient>
+    <radialGradient id="glow-bg" cx="50%" cy="50%" r="50%">
+      <stop offset="0%"   stop-color="#cf7b3e" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#0f0f0f" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="blur-ring">
+      <feGaussianBlur stdDeviation="2.5"/>
+    </filter>
+    <filter id="blur-glow">
+      <feGaussianBlur stdDeviation="8" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="blur-soft">
+      <feGaussianBlur stdDeviation="4" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- Ambient glow background -->
+  <circle cx="250" cy="250" r="220" fill="url(#glow-bg)"/>
+
+  <!-- Outer orbit ring 1 (tilted) -->
+  <ellipse cx="250" cy="250" rx="210" ry="60" fill="none"
+    stroke="#cf7b3e" stroke-width="1.2" opacity="0.25"
+    transform="rotate(-30 250 250)"/>
+  <!-- Outer orbit ring 2 -->
+  <ellipse cx="250" cy="250" rx="210" ry="60" fill="none"
+    stroke="#cf7b3e" stroke-width="1.2" opacity="0.18"
+    transform="rotate(50 250 250)"/>
+  <!-- Mid orbit ring -->
+  <ellipse cx="250" cy="250" rx="155" ry="45" fill="none"
+    stroke="#e89a60" stroke-width="1" opacity="0.30"
+    transform="rotate(10 250 250)"/>
+
+  <!-- Orbit ring glows (blurred copies) -->
+  <ellipse cx="250" cy="250" rx="210" ry="60" fill="none"
+    stroke="#cf7b3e" stroke-width="4" opacity="0.08"
+    filter="url(#blur-ring)"
+    transform="rotate(-30 250 250)"/>
+  <ellipse cx="250" cy="250" rx="155" ry="45" fill="none"
+    stroke="#e89a60" stroke-width="4" opacity="0.10"
+    filter="url(#blur-ring)"
+    transform="rotate(10 250 250)"/>
+
+  <!-- Orbiting particles on outer ring 1 -->
+  <circle r="5" fill="#e89a60" filter="url(#blur-soft)" opacity="0.9">
+    <animateMotion dur="6s" repeatCount="indefinite">
+      <mpath href="#orbit1"/>
+    </animateMotion>
+    <animate attributeName="opacity" values="0.6;1;0.6" dur="6s" repeatCount="indefinite"/>
+  </circle>
+  <circle r="3.5" fill="#ffffff" filter="url(#blur-soft)" opacity="0.7">
+    <animateMotion dur="6s" begin="3s" repeatCount="indefinite">
+      <mpath href="#orbit1"/>
+    </animateMotion>
+  </circle>
+
+  <!-- Orbiting particles on outer ring 2 -->
+  <circle r="4" fill="#cf7b3e" filter="url(#blur-soft)" opacity="0.85">
+    <animateMotion dur="9s" repeatCount="indefinite">
+      <mpath href="#orbit2"/>
+    </animateMotion>
+    <animate attributeName="opacity" values="0.5;0.95;0.5" dur="9s" repeatCount="indefinite"/>
+  </circle>
+
+  <!-- Orbiting particle on mid ring -->
+  <circle r="4.5" fill="#ffffff" filter="url(#blur-soft)" opacity="0.8">
+    <animateMotion dur="5s" repeatCount="indefinite">
+      <mpath href="#orbit3"/>
+    </animateMotion>
+    <animate attributeName="opacity" values="0.7;1;0.7" dur="5s" repeatCount="indefinite"/>
+  </circle>
+
+  <!-- Orbit paths (invisible, used for animateMotion) -->
+  <defs>
+    <path id="orbit1"
+      d="M 40,250 A 210,60 0 1,1 460,250 A 210,60 0 1,1 40,250"
+      transform="rotate(-30 250 250)"/>
+    <path id="orbit2"
+      d="M 40,250 A 210,60 0 1,1 460,250 A 210,60 0 1,1 40,250"
+      transform="rotate(50 250 250)"/>
+    <path id="orbit3"
+      d="M 95,250 A 155,45 0 1,1 405,250 A 155,45 0 1,1 95,250"
+      transform="rotate(10 250 250)"/>
+  </defs>
+
+  <!-- Core orb glow (soft outer) -->
+  <circle cx="250" cy="250" r="90" fill="#cf7b3e" opacity="0.12" filter="url(#blur-glow)"/>
+  <circle cx="250" cy="250" r="70" fill="#e89a60" opacity="0.15" filter="url(#blur-glow)"/>
+
+  <!-- Core orb -->
+  <circle cx="250" cy="250" r="72" fill="url(#orb)" filter="url(#blur-soft)">
+    <animate attributeName="r" values="70;75;70" dur="3s" repeatCount="indefinite"/>
+  </circle>
+
+  <!-- Orb highlight -->
+  <ellipse cx="232" cy="228" rx="24" ry="16" fill="#ffffff" opacity="0.35" transform="rotate(-20 232 228)"/>
+</svg>

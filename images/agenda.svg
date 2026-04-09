@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 260" width="200" height="260">
+  <defs>
+    <linearGradient id="rocketBody" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#0f2a1a"/>
+      <stop offset="50%" style="stop-color:#1a4a2e"/>
+      <stop offset="100%" style="stop-color:#0f2a1a"/>
+    </linearGradient>
+    <linearGradient id="flame1" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#ffffff;stop-opacity:1"/>
+      <stop offset="30%" style="stop-color:#ffd700;stop-opacity:0.95"/>
+      <stop offset="100%" style="stop-color:#ff4400;stop-opacity:0"/>
+    </linearGradient>
+    <linearGradient id="flame2" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#ffd700;stop-opacity:0.8"/>
+      <stop offset="100%" style="stop-color:#ff2200;stop-opacity:0"/>
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="2.5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="flameGlow">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="windowGlow">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <style>
+      @keyframes float {
+        0%   { transform: translateY(0px); }
+        50%  { transform: translateY(-12px); }
+        100% { transform: translateY(0px); }
+      }
+      @keyframes flameA {
+        0%   { d: path("M100,182 C92,195 86,210 88,230 C93,242 107,242 112,230 C114,210 108,195 100,182 Z"); opacity: 0.9; }
+        20%  { d: path("M100,182 C90,197 84,214 87,232 C92,245 108,244 113,231 C116,213 110,197 100,182 Z"); opacity: 1; }
+        40%  { d: path("M100,182 C94,194 89,208 90,228 C94,240 106,241 110,228 C111,208 106,194 100,182 Z"); opacity: 0.85; }
+        60%  { d: path("M100,182 C91,196 85,212 88,231 C93,244 107,243 112,230 C115,211 109,196 100,182 Z"); opacity: 0.95; }
+        80%  { d: path("M100,182 C93,195 87,209 89,229 C94,241 106,242 111,229 C113,209 107,195 100,182 Z"); opacity: 1; }
+        100% { d: path("M100,182 C92,195 86,210 88,230 C93,242 107,242 112,230 C114,210 108,195 100,182 Z"); opacity: 0.9; }
+      }
+      @keyframes flameB {
+        0%   { d: path("M100,182 C95,193 92,205 93,220 C96,230 104,230 107,220 C108,205 105,193 100,182 Z"); opacity: 0.8; }
+        25%  { d: path("M100,182 C94,194 90,207 91,222 C95,233 105,232 108,221 C109,206 106,193 100,182 Z"); opacity: 1; }
+        50%  { d: path("M100,182 C96,192 93,203 94,218 C97,228 103,229 106,218 C107,203 104,192 100,182 Z"); opacity: 0.75; }
+        75%  { d: path("M100,182 C95,193 91,206 92,221 C96,231 104,231 107,220 C109,205 105,193 100,182 Z"); opacity: 0.9; }
+        100% { d: path("M100,182 C95,193 92,205 93,220 C96,230 104,230 107,220 C108,205 105,193 100,182 Z"); opacity: 0.8; }
+      }
+      @keyframes windowPulse {
+        0%, 100% { opacity: 0.4; }
+        50%       { opacity: 0.9; }
+      }
+      @keyframes twinkleA {
+        0%, 100% { opacity: 0.8; r: 1.5; }
+        50%       { opacity: 0.15; r: 1; }
+      }
+      @keyframes twinkleB {
+        0%, 100% { opacity: 0.3; r: 1; }
+        50%       { opacity: 0.9; r: 1.5; }
+      }
+      @keyframes twinkleC {
+        0%, 100% { opacity: 0.6; }
+        33%       { opacity: 0.1; }
+        66%       { opacity: 0.9; }
+      }
+      .rocket   { animation: float 3.5s ease-in-out infinite; }
+      .flame-a  { animation: flameA 0.18s ease-in-out infinite; }
+      .flame-b  { animation: flameB 0.13s ease-in-out infinite; }
+      .win-glow { animation: windowPulse 2.5s ease-in-out infinite; }
+      .s1 { animation: twinkleA 2.2s ease-in-out infinite; }
+      .s2 { animation: twinkleB 1.8s ease-in-out infinite; }
+      .s3 { animation: twinkleC 3.1s ease-in-out infinite; }
+      .s4 { animation: twinkleA 2.7s ease-in-out 0.4s infinite; }
+      .s5 { animation: twinkleB 2.0s ease-in-out 0.8s infinite; }
+      .s6 { animation: twinkleC 1.6s ease-in-out 0.2s infinite; }
+      .s7 { animation: twinkleA 3.3s ease-in-out 1s infinite; }
+      .s8 { animation: twinkleB 2.4s ease-in-out 0.6s infinite; }
+    </style>
+  </defs>
+
+  <!-- Stars -->
+  <circle class="s1" cx="25"  cy="25"  r="1.5" fill="#00ff88"/>
+  <circle class="s2" cx="170" cy="45"  r="1"   fill="#00ff88"/>
+  <circle class="s3" cx="185" cy="110" r="1.5" fill="#00ff88"/>
+  <circle class="s4" cx="15"  cy="150" r="1"   fill="#00ff88"/>
+  <circle class="s5" cx="50"  cy="30"  r="1"   fill="#ffffff"/>
+  <circle class="s6" cx="160" cy="75"  r="1"   fill="#ffffff"/>
+  <circle class="s7" cx="22"  cy="195" r="1"   fill="#00ff88"/>
+  <circle class="s8" cx="178" cy="175" r="1.5" fill="#00ff88"/>
+
+  <!-- Rocket group (floats as one) -->
+  <g class="rocket">
+
+    <!-- Flames inside float group so they move with rocket -->
+    <path class="flame-a" d="M100,182 C92,195 86,210 88,230 C93,242 107,242 112,230 C114,210 108,195 100,182 Z"
+          fill="url(#flame2)" filter="url(#flameGlow)"/>
+    <path class="flame-b" d="M100,182 C95,193 92,205 93,220 C96,230 104,230 107,220 C108,205 105,193 100,182 Z"
+          fill="url(#flame1)" filter="url(#flameGlow)"/>
+
+    <!-- Left fin -->
+    <path d="M76,158 L55,185 L76,172" fill="url(#rocketBody)" stroke="#00ff88" stroke-width="1.5" stroke-linejoin="round"/>
+    <!-- Right fin -->
+    <path d="M124,158 L145,185 L124,172" fill="url(#rocketBody)" stroke="#00ff88" stroke-width="1.5" stroke-linejoin="round"/>
+    <!-- Rocket body -->
+    <rect x="76" y="90" width="48" height="85" rx="4" fill="url(#rocketBody)" stroke="#00ff88" stroke-width="1.5"/>
+    <!-- Nose cone -->
+    <path d="M76,92 Q76,40 100,28 Q124,40 124,92 Z" fill="url(#rocketBody)" stroke="#00ff88" stroke-width="1.5" stroke-linejoin="round"/>
+    <!-- Window ring -->
+    <circle cx="100" cy="118" r="15" fill="#0d1117" stroke="#00ff88" stroke-width="1.5"/>
+    <circle cx="100" cy="118" r="10" fill="#0a1f12" stroke="#00ff8855" stroke-width="1"/>
+    <!-- Window glow -->
+    <circle class="win-glow" cx="105" cy="113" r="4" fill="#00ff88" filter="url(#windowGlow)"/>
+    <!-- Body detail lines -->
+    <line x1="76" y1="140" x2="124" y2="140" stroke="#00ff8833" stroke-width="1"/>
+    <line x1="76" y1="155" x2="124" y2="155" stroke="#00ff8833" stroke-width="1"/>
+    <!-- Nozzle -->
+    <rect x="88" y="172" width="24" height="10" rx="3" fill="#0d1117" stroke="#00ff88" stroke-width="1.5"/>
+  </g>
+</svg>

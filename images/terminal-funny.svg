@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 280" width="400" height="280">
+  <defs>
+    <filter id="shadow">
+      <feDropShadow dx="4" dy="4" stdDeviation="6" flood-color="#000" flood-opacity="0.5"/>
+    </filter>
+    <filter id="shadow2">
+      <feDropShadow dx="4" dy="4" stdDeviation="6" flood-color="#000" flood-opacity="0.4"/>
+    </filter>
+    <filter id="shadow3">
+      <feDropShadow dx="4" dy="4" stdDeviation="6" flood-color="#000" flood-opacity="0.3"/>
+    </filter>
+  </defs>
+
+  <!-- Terminal window 1 (back) -->
+  <g filter="url(#shadow)" transform="rotate(-6, 200, 140)">
+    <rect x="30" y="30" width="240" height="160" rx="8" fill="#1a1a1a" stroke="#333" stroke-width="1.5"/>
+    <rect x="30" y="30" width="240" height="28" rx="8" fill="#2a2a2a"/>
+    <rect x="30" y="46" width="240" height="12" fill="#2a2a2a"/>
+    <circle cx="50" cy="44" r="5" fill="#ff5f57"/>
+    <circle cx="66" cy="44" r="5" fill="#febc2e"/>
+    <circle cx="82" cy="44" r="5" fill="#28c840"/>
+    <text x="130" y="48" font-family="monospace" font-size="10" fill="#666" text-anchor="middle">bash</text>
+    <text x="46" y="80" font-family="monospace" font-size="11" fill="#28c840">$ vim config.yml</text>
+    <text x="46" y="98" font-family="monospace" font-size="11" fill="#888">-- INSERT --</text>
+    <text x="46" y="116" font-family="monospace" font-size="11" fill="#888">:wq</text>
+    <text x="46" y="134" font-family="monospace" font-size="10" fill="#ff5f57">E45: 'readonly' option is set</text>
+    <text x="46" y="152" font-family="monospace" font-size="11" fill="#888">:q!</text>
+    <text x="46" y="170" font-family="monospace" font-size="10" fill="#ff5f57">E37: No write since last change</text>
+  </g>
+
+  <!-- Terminal window 2 (middle) -->
+  <g filter="url(#shadow2)" transform="rotate(4, 200, 140)">
+    <rect x="60" y="55" width="250" height="165" rx="8" fill="#1e1e1e" stroke="#333" stroke-width="1.5"/>
+    <rect x="60" y="55" width="250" height="28" rx="8" fill="#2a2a2a"/>
+    <rect x="60" y="71" width="250" height="12" fill="#2a2a2a"/>
+    <circle cx="80" cy="69" r="5" fill="#ff5f57"/>
+    <circle cx="96" cy="69" r="5" fill="#febc2e"/>
+    <circle cx="112" cy="69" r="5" fill="#28c840"/>
+    <text x="178" y="73" font-family="monospace" font-size="10" fill="#666" text-anchor="middle">zsh — 80×24</text>
+    <text x="76" y="104" font-family="monospace" font-size="11" fill="#28c840">$ git push origin main</text>
+    <text x="76" y="122" font-family="monospace" font-size="10" fill="#ff5f57">! [rejected] main → main</text>
+    <text x="76" y="138" font-family="monospace" font-size="10" fill="#ff5f57">hint: Updates were rejected</text>
+    <text x="76" y="154" font-family="monospace" font-size="11" fill="#28c840">$ git push --force</text>
+    <text x="76" y="170" font-family="monospace" font-size="10" fill="#febc2e">⚠ your tech lead is typing...</text>
+    <text x="76" y="186" font-family="monospace" font-size="11" fill="#28c840">$<rect x="88" y="178" width="7" height="11" fill="#28c840"/></text>
+    <rect x="88" y="179" width="7" height="11" rx="1" fill="#e8e8e8" opacity="0.9">
+      <animate attributeName="opacity" values="0.9;0;0.9" dur="1s" repeatCount="indefinite"/>
+    </rect>
+  </g>
+
+  <!-- Terminal window 3 (front) -->
+  <g filter="url(#shadow3)">
+    <rect x="110" y="80" width="255" height="170" rx="8" fill="#222" stroke="#cf7b3e" stroke-width="1.5"/>
+    <rect x="110" y="80" width="255" height="28" rx="8" fill="#2a2a2a"/>
+    <rect x="110" y="96" width="255" height="12" fill="#2a2a2a"/>
+    <circle cx="130" cy="94" r="5" fill="#ff5f57"/>
+    <circle cx="146" cy="94" r="5" fill="#febc2e"/>
+    <circle cx="162" cy="94" r="5" fill="#28c840"/>
+    <text x="232" y="98" font-family="monospace" font-size="10" fill="#666" text-anchor="middle">prod-server-1</text>
+
+    <text x="126" y="128" font-family="monospace" font-size="11" fill="#28c840">$ npm install</text>
+    <text x="126" y="146" font-family="monospace" font-size="10" fill="#888">added 1,342 packages in 47s</text>
+    <text x="126" y="162" font-family="monospace" font-size="10" fill="#ff5f57">found 0 vulnerabilities</text>
+    <text x="126" y="178" font-family="monospace" font-size="10" fill="#28c840">$ npm audit</text>
+    <text x="126" y="194" font-family="monospace" font-size="10" fill="#ff5f57">found 47 vulnerabilities 🙃</text>
+    <text x="126" y="214" font-family="monospace" font-size="10" fill="#888">──────────────────────────</text>
+    <text x="126" y="232" font-family="monospace" font-size="10" fill="#28c840">$ </text>
+    <rect x="142" y="222" width="7" height="12" rx="1" fill="#e8e8e8" opacity="0.9">
+      <animate attributeName="opacity" values="0.9;0;0.9" dur="1.1s" repeatCount="indefinite"/>
+    </rect>
+  </g>
+</svg>

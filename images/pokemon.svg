@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 200" width="160" height="200">
+  <defs>
+    <style>
+      .pikachu { animation: float 3s ease-in-out infinite; transform-origin: 80px 110px; }
+      .eyes   { animation: blink 4s ease-in-out infinite; transform-origin: 80px 80px; }
+      .cheek  { animation: glow 2s ease-in-out infinite alternate; }
+      .bolt   { animation: zap 2s ease-in-out infinite; transform-origin: 140px 50px; }
+      @keyframes float {
+        0%,100% { transform: translateY(0); }
+        50%      { transform: translateY(-7px); }
+      }
+      @keyframes blink {
+        0%,88%,100% { transform: scaleY(1); }
+        93%          { transform: scaleY(0.08); }
+      }
+      @keyframes glow {
+        from { opacity:.75; }
+        to   { opacity:1; }
+      }
+      @keyframes zap {
+        0%,100% { opacity:1;  transform: scale(1) rotate(0deg); }
+        50%      { opacity:.6; transform: scale(.9) rotate(4deg); }
+      }
+    </style>
+    <!-- ear shapes -->
+    <clipPath id="head-clip">
+      <ellipse cx="80" cy="90" rx="46" ry="44"/>
+    </clipPath>
+  </defs>
+
+  <!-- drop shadow -->
+  <ellipse cx="80" cy="197" rx="32" ry="5" fill="#00000018"/>
+
+  <g class="pikachu">
+
+    <!-- ── TAIL ── -->
+    <g transform="translate(118,125) rotate(-10)">
+      <!-- zig-zag lightning tail -->
+      <polygon
+        points="0,30 10,10 22,22 32,-2 44,12 36,-14 50,-28"
+        fill="#FFD000" stroke="#2D1B00" stroke-width="2.5"
+        stroke-linejoin="round" stroke-linecap="round" fill-rule="nonzero"/>
+    </g>
+
+    <!-- ── BODY ── -->
+    <ellipse cx="80" cy="152" rx="40" ry="36" fill="#FFD000" stroke="#2D1B00" stroke-width="3"/>
+    <!-- belly -->
+    <ellipse cx="80" cy="160" rx="22" ry="16" fill="#F0B800"/>
+    <!-- back stripes -->
+    <path d="M44,140 Q40,155 44,170" stroke="#C8980A" stroke-width="3" fill="none" stroke-linecap="round" opacity=".45"/>
+    <path d="M116,140 Q120,155 116,170" stroke="#C8980A" stroke-width="3" fill="none" stroke-linecap="round" opacity=".45"/>
+
+    <!-- ── ARMS ── -->
+    <ellipse cx="44" cy="152" rx="11" ry="7" fill="#FFD000" stroke="#2D1B00" stroke-width="2.5" transform="rotate(-35 44 152)"/>
+    <ellipse cx="116" cy="152" rx="11" ry="7" fill="#FFD000" stroke="#2D1B00" stroke-width="2.5" transform="rotate(35 116 152)"/>
+
+    <!-- ── LEGS ── -->
+    <ellipse cx="62"  cy="185" rx="16" ry="9" fill="#FFD000" stroke="#2D1B00" stroke-width="2.5"/>
+    <ellipse cx="98"  cy="185" rx="16" ry="9" fill="#FFD000" stroke="#2D1B00" stroke-width="2.5"/>
+
+    <!-- ── EARS ── -->
+    <!-- left ear -->
+    <polygon points="46,46 30,4  60,38" fill="#FFD000" stroke="#2D1B00" stroke-width="2.5" stroke-linejoin="round"/>
+    <polygon points="38,10 46,26 56,36" fill="#1A1100"/>
+    <!-- right ear -->
+    <polygon points="114,46 130,4 100,38" fill="#FFD000" stroke="#2D1B00" stroke-width="2.5" stroke-linejoin="round"/>
+    <polygon points="122,10 114,26 104,36" fill="#1A1100"/>
+
+    <!-- ── HEAD ── -->
+    <ellipse cx="80" cy="88" rx="46" ry="44" fill="#FFD000" stroke="#2D1B00" stroke-width="3"/>
+
+    <!-- ── EYES (blink group) ── -->
+    <g class="eyes">
+      <!-- left eye -->
+      <ellipse cx="60" cy="84" rx="9" ry="10" fill="#1A1100"/>
+      <ellipse cx="57" cy="80" rx="3.5" ry="4"  fill="white"/>
+      <!-- right eye -->
+      <ellipse cx="100" cy="84" rx="9" ry="10" fill="#1A1100"/>
+      <ellipse cx="97"  cy="80" rx="3.5" ry="4"  fill="white"/>
+    </g>
+
+    <!-- ── NOSE ── -->
+    <ellipse cx="80" cy="96" rx="3" ry="2" fill="#1A1100"/>
+
+    <!-- ── MOUTH ── -->
+    <path d="M70,103 Q80,113 90,103" stroke="#1A1100" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+
+    <!-- ── CHEEKS ── -->
+    <circle cx="47"  cy="96" r="12" fill="#FF6060" class="cheek"/>
+    <circle cx="113" cy="96" r="12" fill="#FF6060" class="cheek"/>
+
+  </g>
+
+  <!-- ── BOLT (outside float group so it doesn't move with body) ── -->
+  <g class="bolt">
+    <polygon
+      points="148,18 138,42 145,42 133,66 150,38 142,38"
+      fill="#FFE000" stroke="#2D1B00" stroke-width="2" stroke-linejoin="round"/>
+  </g>
+</svg>

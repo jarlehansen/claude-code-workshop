@@ -1,0 +1,14 @@
+{
+  "name": "claude-code-workshop-slides",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "marp --server . --theme theme.css --html",
+    "build:day1": "marp day1-introduction.md --html --theme theme.css -o dist/day1-introduction.html",
+    "build:day1:pdf": "marp day1-introduction.md --pdf --allow-local-files --theme theme.css -o pdf/day1-introduction.pdf",
+    "build:day2": "marp day2-workshop.md --html --theme theme.css -o dist/day2-workshop.html",
+    "build:day2:pdf": "marp day2-workshop.md --pdf --allow-local-files --theme theme.css -o pdf/day2-workshop.pdf"
+  },
+  "devDependencies": {
+    "@marp-team/marp-cli": "^4.1.1"
+  }
+}

@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 380" width="300" height="380">
+  <defs>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="softglow">
+      <feGaussianBlur stdDeviation="6" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Body / terminal window -->
+  <rect x="40" y="80" width="220" height="240" rx="12" ry="12"
+        fill="#1a1a1a" stroke="#cf7b3e" stroke-width="2"/>
+
+  <!-- Terminal title bar -->
+  <rect x="40" y="80" width="220" height="32" rx="12" ry="12"
+        fill="#2a2a2a"/>
+  <rect x="40" y="96" width="220" height="16" fill="#2a2a2a"/>
+
+  <!-- Title bar dots -->
+  <circle cx="62" cy="96" r="5" fill="#ff5f57"/>
+  <circle cx="80" cy="96" r="5" fill="#febc2e"/>
+  <circle cx="98" cy="96" r="5" fill="#28c840"/>
+
+  <!-- Title bar text -->
+  <text x="150" y="101" font-family="'JetBrains Mono', monospace" font-size="11"
+        fill="#888" text-anchor="middle">claude --buddy</text>
+
+  <!-- Face area -->
+  <!-- Eyes -->
+  <rect x="82" y="138" width="36" height="26" rx="4"
+        fill="#0f0f0f" stroke="#cf7b3e" stroke-width="1.5" filter="url(#glow)"/>
+  <rect x="182" y="138" width="36" height="26" rx="4"
+        fill="#0f0f0f" stroke="#cf7b3e" stroke-width="1.5" filter="url(#glow)"/>
+
+  <!-- Eye pupils / cursors -->
+  <rect x="94" y="144" width="12" height="14" rx="2" fill="#cf7b3e" filter="url(#glow)"/>
+  <rect x="194" y="144" width="12" height="14" rx="2" fill="#cf7b3e" filter="url(#glow)"/>
+
+  <!-- Blinking cursor lines -->
+  <rect x="108" y="148" width="6" height="2" fill="#e8e8e8" opacity="0.6"/>
+  <rect x="208" y="148" width="6" height="2" fill="#e8e8e8" opacity="0.6"/>
+
+  <!-- Nose: prompt symbol -->
+  <text x="150" y="188" font-family="'JetBrains Mono', monospace" font-size="20"
+        fill="#cf7b3e" text-anchor="middle" filter="url(#glow)">$</text>
+
+  <!-- Mouth: terminal command line -->
+  <rect x="70" y="200" width="160" height="28" rx="4"
+        fill="#0f0f0f" stroke="#2a2a2a" stroke-width="1"/>
+  <text x="82" y="219" font-family="'JetBrains Mono', monospace" font-size="11"
+        fill="#28c840">claude</text>
+  <rect x="138" y="207" width="8" height="14" rx="1" fill="#e8e8e8" opacity="0.85">
+    <animate attributeName="opacity" values="0.85;0;0.85" dur="1.2s" repeatCount="indefinite"/>
+  </rect>
+
+  <!-- Code lines decoration -->
+  <text x="70" y="250" font-family="'JetBrains Mono', monospace" font-size="9"
+        fill="#444">// thinking...</text>
+  <rect x="70" y="258" width="80" height="2" rx="1" fill="#cf7b3e" opacity="0.4"/>
+  <rect x="70" y="264" width="120" height="2" rx="1" fill="#888" opacity="0.3"/>
+  <rect x="70" y="270" width="60" height="2" rx="1" fill="#888" opacity="0.3"/>
+  <rect x="70" y="276" width="100" height="2" rx="1" fill="#cf7b3e" opacity="0.3"/>
+  <rect x="70" y="282" width="90" height="2" rx="1" fill="#888" opacity="0.2"/>
+  <rect x="70" y="288" width="70" height="2" rx="1" fill="#888" opacity="0.2"/>
+  <rect x="70" y="294" width="110" height="2" rx="1" fill="#cf7b3e" opacity="0.25"/>
+
+  <!-- Antenna -->
+  <line x1="150" y1="80" x2="150" y2="52" stroke="#cf7b3e" stroke-width="2"/>
+  <circle cx="150" cy="46" r="8" fill="#1a1a1a" stroke="#cf7b3e" stroke-width="2"/>
+  <circle cx="150" cy="46" r="4" fill="#cf7b3e" filter="url(#softglow)">
+    <animate attributeName="opacity" values="1;0.4;1" dur="2s" repeatCount="indefinite"/>
+  </circle>
+
+  <!-- Arms -->
+  <rect x="10" y="120" width="30" height="12" rx="6"
+        fill="#1a1a1a" stroke="#cf7b3e" stroke-width="1.5"/>
+  <rect x="260" y="120" width="30" height="12" rx="6"
+        fill="#1a1a1a" stroke="#cf7b3e" stroke-width="1.5"/>
+
+  <!-- Legs -->
+  <rect x="95" y="318" width="32" height="46" rx="8"
+        fill="#1a1a1a" stroke="#cf7b3e" stroke-width="1.5"/>
+  <rect x="173" y="318" width="32" height="46" rx="8"
+        fill="#1a1a1a" stroke="#cf7b3e" stroke-width="1.5"/>
+
+  <!-- Feet -->
+  <rect x="86" y="354" width="48" height="14" rx="7"
+        fill="#cf7b3e" opacity="0.8"/>
+  <rect x="166" y="354" width="48" height="14" rx="7"
+        fill="#cf7b3e" opacity="0.8"/>
+</svg>

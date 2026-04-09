@@ -1,0 +1,231 @@
+/* @theme claude-dark */
+
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
+:root {
+  --color-bg: #0f0f0f;
+  --color-bg-card: #1a1a1a;
+  --color-bg-code: #1e1e1e;
+  --color-text: #e8e8e8;
+  --color-text-muted: #888888;
+  --color-accent: #cf7b3e;
+  --color-accent-light: #e89a60;
+  --color-border: #2a2a2a;
+}
+
+section {
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: 'JetBrains Mono', 'Fira Code', monospace;
+  font-size: 28px;
+  padding: 60px 72px;
+}
+
+/* Title slide */
+section.title {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: var(--color-bg);
+}
+
+section.title .title-layout {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+section.title .title-text {
+  flex: 1;
+}
+
+section.title .title-image {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+section.title .title-image img {
+  width: 220px;
+  height: auto;
+}
+
+section.title h1 {
+  font-size: 72px;
+  font-weight: 700;
+  color: #ffffff;
+  border: none;
+  margin-bottom: 12px;
+  letter-spacing: -2px;
+}
+
+section.title h2 {
+  font-size: 28px;
+  font-weight: 400;
+  color: var(--color-accent);
+  margin: 0;
+  letter-spacing: -0.5px;
+}
+
+/* Headings */
+h1 {
+  font-family: 'JetBrains Mono', 'Fira Code', monospace;
+  font-size: 44px;
+  font-weight: 700;
+  color: #ffffff;
+  border-bottom: 2px solid var(--color-accent);
+  padding-bottom: 12px;
+  margin-bottom: 32px;
+  letter-spacing: -0.5px;
+}
+
+h2 {
+  font-size: 34px;
+  font-weight: 600;
+  color: var(--color-accent-light);
+}
+
+h3 {
+  font-size: 26px;
+  font-weight: 500;
+  color: var(--color-accent-light);
+}
+
+/* Code blocks */
+code {
+  font-family: 'JetBrains Mono', 'Fira Code', monospace;
+  font-size: 0.85em;
+  background: var(--color-bg-code);
+  color: #d4d4d4;
+  padding: 2px 8px;
+  border-radius: 4px;
+  border: 1px solid var(--color-border);
+}
+
+pre {
+  background: var(--color-bg-code) !important;
+  border: 1px solid var(--color-border);
+  border-left: 3px solid var(--color-accent);
+  border-radius: 6px;
+  padding: 20px 24px !important;
+  margin: 20px 0;
+}
+
+pre code {
+  background: transparent;
+  border: none;
+  padding: 0;
+  font-size: 0.78em;
+  line-height: 1.6;
+  color: #d4d4d4;
+}
+
+/* Tables */
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 0.85em;
+  margin: 16px 0;
+}
+
+th {
+  background: var(--color-bg-card);
+  color: var(--color-accent-light);
+  font-weight: 600;
+  text-align: left;
+  padding: 12px 16px;
+  border-bottom: 2px solid var(--color-accent);
+}
+
+td {
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-text);
+}
+
+tr:last-child td {
+  border-bottom: none;
+}
+
+tr:nth-child(even) td {
+  background: rgba(255,255,255,0.02);
+}
+
+/* Lists */
+ul, ol {
+  line-height: 1.8;
+  padding-left: 1.4em;
+}
+
+li {
+  margin: 4px 0;
+}
+
+li::marker {
+  color: var(--color-accent);
+}
+
+/* Strong */
+strong {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+/* Links */
+a {
+  color: var(--color-accent-light);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(232, 154, 96, 0.3);
+}
+
+/* Blockquote */
+blockquote {
+  border-left: 3px solid var(--color-accent);
+  background: var(--color-bg-card);
+  margin: 16px 0;
+  padding: 12px 20px;
+  border-radius: 0 6px 6px 0;
+  font-style: italic;
+  color: var(--color-text-muted);
+}
+
+blockquote p {
+  margin: 0;
+}
+
+/* Two-column layout with image on right */
+.slide-image-right {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  width: 100%;
+}
+
+.slide-image-right > div:first-child {
+  flex: 1;
+}
+
+.slide-image-right > div:last-child {
+  flex: 0 0 auto;
+}
+
+.slide-image-right img {
+  width: 340px;
+  height: auto;
+}
+
+/* Pagination */
+section::after {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 14px;
+  color: var(--color-text-muted);
+  content: attr(data-marpit-pagination) ' / ' attr(data-marpit-pagination-total);
+}
+
+/* Header/footer */
+header, footer {
+  font-size: 14px;
+  color: var(--color-text-muted);
+}
