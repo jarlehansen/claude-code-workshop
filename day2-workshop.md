@@ -26,13 +26,6 @@ transition: slide 0.25s
 
 ---
 
-# Wifi
-
-**Nettverk:** Kantine P28
-**Passord:** KantineP28!
-
----
-
 # Agenda dag 2
 
 <div class="slide-image-right">
