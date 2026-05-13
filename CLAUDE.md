@@ -15,12 +15,15 @@ npm run build:day1   # Build Day 1 as HTML → dist/
 npm run build:day2   # Build Day 2 as HTML → dist/
 npm run build:day1:pdf  # Build Day 1 as PDF
 npm run build:day2:pdf  # Build Day 2 as PDF
+npm run build:condensed     # Build condensed workshop as HTML → dist/
+npm run build:condensed:pdf # Build condensed workshop as PDF
 ```
 
 ## Structure
 
 - `day1-introduction.md` — Day 1 slides: installation, models, CLAUDE.md, permission modes, context management
 - `day2-workshop.md` — Day 2 slides: skills, agents, hooks, effort levels, harness engineering
+- `condensed-workshop.md` — Condensed combined deck covering both days in a shorter format
 - `theme.css` — Custom `claude-dark` Marp theme (dark background, JetBrains Mono, orange accent `#cf7b3e`)
 - `images/` — SVG assets referenced in slides
 - `dist/` — Generated HTML output (not committed)
@@ -32,10 +35,11 @@ npm run build:day2:pdf  # Build Day 2 as PDF
 
 Manages the presentation workflow:
 
-- `/present` — prompts for day and action
+- `/present` — prompts for target and action
 - `/present day1` — starts the dev server (all slides available at localhost:8080)
 - `/present day1 --pdf` — generates `pdf/day1-introduction.pdf`
 - `/present day2 --pdf` — generates `pdf/day2-workshop.pdf`
+- `/present condensed --pdf` — generates `pdf/condensed-workshop.pdf`
 
 Defined in `.claude/skills/present/SKILL.md`.
 

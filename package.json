@@ -4,9 +4,11 @@
   "scripts": {
     "dev": "marp --server . --theme theme.css --html",
     "build:day1": "marp day1-introduction.md --html --theme theme.css -o dist/day1-introduction.html",
-    "build:day1:pdf": "marp day1-introduction.md --pdf --allow-local-files --theme theme.css -o pdf/day1-introduction.pdf",
+    "build:day1:pdf": "marp day1-introduction.md --pdf --html --allow-local-files --theme theme.css -o pdf/day1-introduction.pdf",
     "build:day2": "marp day2-workshop.md --html --theme theme.css -o dist/day2-workshop.html",
-    "build:day2:pdf": "marp day2-workshop.md --pdf --allow-local-files --theme theme.css -o pdf/day2-workshop.pdf"
+    "build:day2:pdf": "marp day2-workshop.md --pdf --html --allow-local-files --theme theme.css -o pdf/day2-workshop.pdf",
+    "build:condensed": "marp condensed-workshop.md --html --theme theme.css -o dist/condensed-workshop.html",
+    "build:condensed:pdf": "marp condensed-workshop.md --pdf --html --allow-local-files --theme theme.css -o pdf/condensed-workshop.pdf"
   },
   "devDependencies": {
     "@marp-team/marp-cli": "^4.1.1"
